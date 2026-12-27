@@ -24,6 +24,9 @@ enum State {
   STATE_PASSED = 3;
   STATE_FAILED = 4;
   STATE_TIMED_OUT = 5;
+  // The check finished and found something that needs attention but is not a
+  // failure. Ranks between PASSED and FAILED.
+  STATE_WARNING = 6;
 }
 message Check {
   string name = 1;
@@ -32,7 +35,7 @@ message Check {
   State state = 3;
   // Incremented when a run starts.
   uint64 run_id = 4;
-  // Detail of the last finished run.
+  // Detail of the last finished run; may span several lines.
   string detail = 5;
   // Start of the current run while running, else of the last finished run.
   int64 started_unix_ms = 6;
@@ -40,7 +43,8 @@ message Check {
   int64 finished_unix_ms = 7;
   double rate_hz = 8;
   uint64 timeout_ms = 9;
-  // Plugin-provided suggestions for diagnosing or fixing a failure; empty if
+  // Plugin-provided suggestions for diagnosing or fixing a failure or
+  // warning; empty if
   // the plugin gave none.
   string remediation = 10;
   // True while a run is queued or executing.
